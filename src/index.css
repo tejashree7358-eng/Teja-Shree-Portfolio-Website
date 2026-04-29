@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  
+  --color-lavender: #C4B5FD;
+  --color-baby-blue: #BAE6FD;
+  --color-off-white: #F8FAFC;
+  --color-navy-deep: #0F172A;
+}
+
+@layer base {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+  }
+
+  .dark {
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+  }
+
+  body {
+    @apply transition-colors duration-500 font-sans antialiased text-[var(--text-primary)] overflow-x-hidden;
+    background: var(--color-off-white);
+  }
+
+  .dark body {
+    background: var(--color-navy-deep);
+  }
+
+  /* Custom Pastel Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-lavender/40 rounded-full hover:bg-lavender/60 transition-colors;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-lg;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-md bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-lg rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center gap-2;
+    background: linear-gradient(135deg, var(--color-lavender), var(--color-baby-blue));
+    color: #4c1d95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300 backdrop-blur-md bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-lg hover:bg-white/50 dark:hover:bg-white/10 flex items-center gap-2;
+  }
+}
+
+/* Animated Floating Blobs */
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+/* Orbit Animation */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+.orbit-item {
+  animation: orbit 20s linear infinite;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -24px;
+  margin-top: -24px;
+}
